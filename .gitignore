@@ -1,0 +1,25 @@
+# Godot
+.godot/
+.import/
+export.cfg
+*.translation
+*.tmp
+
+# Результаты сборки CI
+build/
+out/
+RPMS/
+.apptool/
+.version
+
+# Резервные копии скрипта scripts/rename-package.*
+.rename-backup/
+*.rpm
+*.pck
+
+# Редакторы и ОС
+.vscode/
+.idea/
+.cursor/
+.DS_Store
+Thumbs.db
