@@ -1,0 +1,321 @@
+[gd_scene load_steps=9 format=3 uid="uid://dk3rsj2af6abj"]
+
+[ext_resource type="Script" uid="uid://p5ouclqieefj" path="res://scene/main_levelscript.gd" id="1_70d3o"]
+[ext_resource type="Texture2D" uid="uid://dkndxni1ori3r" path="res://icons/Fon2.png" id="1_tc78l"]
+[ext_resource type="FontFile" uid="uid://rvjyxwbfq7ej" path="res://fonts/Unbounded/static/Unbounded-Bold.ttf" id="2_biyvu"]
+[ext_resource type="FontFile" uid="uid://cgxejg4ruuhvb" path="res://fonts/Onest/static/Onest-Bold.ttf" id="3_70d3o"]
+[ext_resource type="PackedScene" uid="uid://cc6i08ua00j37" path="res://scene/zvezda.tscn" id="4_biyvu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_41kpi"]
+content_margin_left = 95.0
+content_margin_top = 25.0
+content_margin_right = 25.0
+content_margin_bottom = 15.0
+bg_color = Color(0.533333, 0.682353, 0.823529, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1sfil"]
+bg_color = Color(0.0235294, 0.529412, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_70d3o"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+bg_color = Color(0.533333, 0.682353, 0.823529, 1)
+
+[node name="MainLevel" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_70d3o")
+
+[node name="Fon2" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -3.99994
+offset_top = -0.999969
+offset_right = 1436.0
+offset_bottom = 1023.0
+scale = Vector2(0.9, 0.707031)
+texture = ExtResource("1_tc78l")
+
+[node name="Title" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = -6.0
+offset_top = 19.0
+offset_right = 1288.0
+offset_bottom = 139.0
+theme_override_fonts/normal_font = ExtResource("2_biyvu")
+theme_override_font_sizes/normal_font_size = 95
+text = "УРОВНИ"
+horizontal_alignment = 1
+
+[node name="PanelMain1" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 179.0
+offset_right = 733.0
+offset_bottom = 281.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_41kpi")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelMain1"]
+layout_mode = 2
+theme_override_constants/separation = 150
+alignment = 1
+
+[node name="ContainerTitle" type="MarginContainer" parent="PanelMain1/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = -5
+
+[node name="TitleLevel1" type="RichTextLabel" parent="PanelMain1/HBoxContainer/ContainerTitle"]
+clip_contents = false
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/normal_font = ExtResource("3_70d3o")
+theme_override_font_sizes/normal_font_size = 45
+text = "Уровень 1"
+horizontal_alignment = 1
+
+[node name="ContainerButton" type="MarginContainer" parent="PanelMain1/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = -5
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 5
+
+[node name="ButtonLevel1" type="Button" parent="PanelMain1/HBoxContainer/ContainerButton"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_70d3o")
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxFlat_1sfil")
+text = "ИГРАТЬ"
+
+[node name="PanelMain2" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 310.0
+offset_right = 736.0
+offset_bottom = 412.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_41kpi")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelMain2"]
+layout_mode = 2
+theme_override_constants/separation = 150
+alignment = 1
+
+[node name="ContainerTitle" type="MarginContainer" parent="PanelMain2/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = -5
+
+[node name="TitleLevel2" type="RichTextLabel" parent="PanelMain2/HBoxContainer/ContainerTitle"]
+clip_contents = false
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/normal_font = ExtResource("3_70d3o")
+theme_override_font_sizes/normal_font_size = 45
+text = "Уровень 2"
+horizontal_alignment = 1
+
+[node name="ContainerButton" type="MarginContainer" parent="PanelMain2/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = -5
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 5
+
+[node name="ButtonLevel2" type="Button" parent="PanelMain2/HBoxContainer/ContainerButton"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_70d3o")
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxFlat_1sfil")
+text = "ИГРАТЬ"
+
+[node name="PanelMain3" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 441.0
+offset_right = 736.0
+offset_bottom = 543.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_41kpi")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelMain3"]
+layout_mode = 2
+theme_override_constants/separation = 150
+alignment = 1
+
+[node name="ContainerTitle" type="MarginContainer" parent="PanelMain3/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = -5
+
+[node name="TitleLevel3" type="RichTextLabel" parent="PanelMain3/HBoxContainer/ContainerTitle"]
+clip_contents = false
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/normal_font = ExtResource("3_70d3o")
+theme_override_font_sizes/normal_font_size = 45
+text = "Уровень 3"
+horizontal_alignment = 1
+
+[node name="ContainerButton" type="MarginContainer" parent="PanelMain3/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = -5
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 5
+
+[node name="ButtonLevel3" type="Button" parent="PanelMain3/HBoxContainer/ContainerButton"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_70d3o")
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxFlat_1sfil")
+text = "ИГРАТЬ"
+
+[node name="PanelMain4" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 572.0
+offset_right = 736.0
+offset_bottom = 674.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_41kpi")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelMain4"]
+layout_mode = 2
+theme_override_constants/separation = 150
+alignment = 1
+
+[node name="ContainerTitle" type="MarginContainer" parent="PanelMain4/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = -5
+
+[node name="TitleLevel4" type="RichTextLabel" parent="PanelMain4/HBoxContainer/ContainerTitle"]
+clip_contents = false
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/normal_font = ExtResource("3_70d3o")
+theme_override_font_sizes/normal_font_size = 45
+text = "Уровень 4"
+horizontal_alignment = 1
+
+[node name="ContainerButton" type="MarginContainer" parent="PanelMain4/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = -5
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 5
+
+[node name="ButtonLevel4" type="Button" parent="PanelMain4/HBoxContainer/ContainerButton"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_70d3o")
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxFlat_1sfil")
+text = "ИГРАТЬ"
+
+[node name="ZvzdContainer1" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 930.0
+offset_top = 179.0
+offset_right = 1220.0
+offset_bottom = 281.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_70d3o")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ZvzdContainer1"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Zvezda1l" parent="ZvzdContainer1/HBoxContainer" instance=ExtResource("4_biyvu")]
+custom_minimum_size = Vector2(92, 64)
+layout_mode = 2
+
+[node name="Zvezda2l" parent="ZvzdContainer1/HBoxContainer" instance=ExtResource("4_biyvu")]
+custom_minimum_size = Vector2(92, 64)
+layout_mode = 2
+
+[node name="Zvezda31l" parent="ZvzdContainer1/HBoxContainer" instance=ExtResource("4_biyvu")]
+custom_minimum_size = Vector2(92, 64)
+layout_mode = 2
+
+[node name="ZvzdContainer2" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 930.0
+offset_top = 310.0
+offset_right = 1220.0
+offset_bottom = 412.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_70d3o")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ZvzdContainer2"]
+layout_mode = 2
+
+[node name="Zvezda1l" parent="ZvzdContainer2/HBoxContainer" instance=ExtResource("4_biyvu")]
+custom_minimum_size = Vector2(92, 64)
+layout_mode = 2
+
+[node name="Zvezda2l" parent="ZvzdContainer2/HBoxContainer" instance=ExtResource("4_biyvu")]
+custom_minimum_size = Vector2(92, 64)
+layout_mode = 2
+
+[node name="Zvezda31l" parent="ZvzdContainer2/HBoxContainer" instance=ExtResource("4_biyvu")]
+custom_minimum_size = Vector2(92, 64)
+layout_mode = 2
+
+[node name="ZvzdContainer3" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 930.0
+offset_top = 441.0
+offset_right = 1220.0
+offset_bottom = 543.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_70d3o")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ZvzdContainer3"]
+layout_mode = 2
+
+[node name="Zvezda1l" parent="ZvzdContainer3/HBoxContainer" instance=ExtResource("4_biyvu")]
+custom_minimum_size = Vector2(92, 64)
+layout_mode = 2
+
+[node name="Zvezda2l" parent="ZvzdContainer3/HBoxContainer" instance=ExtResource("4_biyvu")]
+custom_minimum_size = Vector2(92, 64)
+layout_mode = 2
+
+[node name="Zvezda31l" parent="ZvzdContainer3/HBoxContainer" instance=ExtResource("4_biyvu")]
+custom_minimum_size = Vector2(92, 64)
+layout_mode = 2
+
+[node name="ZvzdContainer4" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 930.0
+offset_top = 572.0
+offset_right = 1220.0
+offset_bottom = 674.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_70d3o")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ZvzdContainer4"]
+layout_mode = 2
+
+[node name="Zvezda1l" parent="ZvzdContainer4/HBoxContainer" instance=ExtResource("4_biyvu")]
+custom_minimum_size = Vector2(92, 64)
+layout_mode = 2
+
+[node name="Zvezda2l" parent="ZvzdContainer4/HBoxContainer" instance=ExtResource("4_biyvu")]
+custom_minimum_size = Vector2(92, 64)
+layout_mode = 2
+
+[node name="Zvezda31l" parent="ZvzdContainer4/HBoxContainer" instance=ExtResource("4_biyvu")]
+custom_minimum_size = Vector2(92, 64)
+layout_mode = 2
+
+[connection signal="pressed" from="PanelMain1/HBoxContainer/ContainerButton/ButtonLevel1" to="." method="_on_button_level_1_pressed"]
+[connection signal="pressed" from="PanelMain2/HBoxContainer/ContainerButton/ButtonLevel2" to="." method="_on_button_level_2_pressed"]
+[connection signal="pressed" from="PanelMain3/HBoxContainer/ContainerButton/ButtonLevel3" to="." method="_on_button_level_3_pressed"]
+[connection signal="pressed" from="PanelMain4/HBoxContainer/ContainerButton/ButtonLevel4" to="." method="_on_button_level_4_pressed"]

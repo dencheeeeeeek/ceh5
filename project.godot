@@ -10,16 +10,15 @@ config_version=5
 
 [application]
 
-config/name="Aurora Godot Demo"
+config/name="Ceh5"
+run/main_scene="uid://dqtylltjjfqrh"
 config/features=PackedStringArray("4.4", "GL Compatibility")
-config/icon="res://icon.svg"
 
 [display]
 
-window/size/viewport_width=540
-window/size/viewport_height=960
+window/size/viewport_width=1280
+window/size/viewport_height=720
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
 window/handheld/orientation=1
 
 [rendering]

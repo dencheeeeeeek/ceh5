@@ -1,0 +1,24 @@
+{
+	"levels": [
+		{
+			"id": 1,
+			"scene_path": "res://scene/Level1.tscn",
+			"stars_earned": 0
+		},
+		{
+			"id": 2,
+			"scene_path": "res://scene/Level2.tscn",
+			"stars_earned": 0
+		},
+		{
+			"id": 3,
+			"scene_path": "res://scene/Level3.tscn",
+			"stars_earned": 0
+		},
+		{
+			"id": 4,
+			"scene_path": "res://scene/Level4.tscn",
+			"stars_earned": 0
+		}
+	]
+}

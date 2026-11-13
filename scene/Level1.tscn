@@ -1,0 +1,291 @@
+[gd_scene load_steps=17 format=3 uid="uid://b0rac4y58v3rt"]
+
+[ext_resource type="FontFile" uid="uid://mnnjavg6e7yd" path="res://fonts/Unbounded/static/Unbounded-Regular.ttf" id="1_7tnty"]
+[ext_resource type="PackedScene" uid="uid://cc6i08ua00j37" path="res://scene/zvezda.tscn" id="2_pu4bb"]
+[ext_resource type="Texture2D" uid="uid://dqx14ftld1atp" path="res://scene/36eb8bed83a11f19c8702f5c34e7170_1.jpeg" id="3_vjs2m"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pu4bb"]
+content_margin_left = 70.0
+content_margin_top = 22.0
+bg_color = Color(0.533333, 0.682353, 0.823529, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vjs2m"]
+content_margin_left = 40.0
+content_margin_top = 32.0
+bg_color = Color(0.0823529, 0.101961, 0.176471, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oj781"]
+content_margin_left = 80.0
+content_margin_top = 8.0
+bg_color = Color(0.533333, 0.682353, 0.823529, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m3dbj"]
+content_margin_left = 100.0
+content_margin_top = 100.0
+bg_color = Color(0.145098, 0.235294, 0.47451, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fmkwh"]
+bg_color = Color(0.870588, 0.972549, 0.301961, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_no78e"]
+bg_color = Color(1, 0, 0.0156863, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ljtdq"]
+bg_color = Color(0.870588, 0.972549, 0.301961, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wop3v"]
+bg_color = Color(0.290196, 0.643137, 0.223529, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lc31b"]
+bg_color = Color(0.870588, 0.972549, 0.301961, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hjkxd"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qt7cu"]
+bg_color = Color(0.321569, 0.45098, 0.788235, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vr3a4"]
+bg_color = Color(0.145098, 0.235294, 0.47451, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xnosy"]
+bg_color = Color(0.145098, 0.235294, 0.47451, 1)
+
+[node name="Level1" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="NameLevel" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_right = 423.0
+offset_bottom = 109.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_pu4bb")
+
+[node name="NameLevel" type="RichTextLabel" parent="NameLevel"]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("1_7tnty")
+theme_override_font_sizes/normal_font_size = 45
+text = "Уровень 1"
+tab_size = 24
+
+[node name="TaktsContainer" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 423.0
+offset_right = 824.0
+offset_bottom = 109.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vjs2m")
+
+[node name="Takts" type="RichTextLabel" parent="TaktsContainer"]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("1_7tnty")
+theme_override_font_sizes/normal_font_size = 30
+text = "Число тактов: "
+tab_size = 24
+
+[node name="ZvezdContainer" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 823.0
+offset_top = 2.0
+offset_right = 1284.0
+offset_bottom = 110.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_oj781")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ZvezdContainer"]
+layout_mode = 2
+
+[node name="Zvezda" parent="ZvezdContainer/HBoxContainer" instance=ExtResource("2_pu4bb")]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[node name="Zvezda2" parent="ZvezdContainer/HBoxContainer" instance=ExtResource("2_pu4bb")]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[node name="Zvezda3" parent="ZvezdContainer/HBoxContainer" instance=ExtResource("2_pu4bb")]
+layout_mode = 2
+
+[node name="PoleContainer" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_top = 160.0
+offset_right = 824.0
+offset_bottom = 703.0
+scale = Vector2(1, 0.72)
+theme_override_styles/panel = SubResource("StyleBoxFlat_m3dbj")
+
+[node name="GridContainer" type="GridContainer" parent="PoleContainer"]
+layout_mode = 2
+columns = 5
+
+[node name="PanelContainer" type="PanelContainer" parent="PoleContainer/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="PanelContainer2" type="PanelContainer" parent="PoleContainer/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="PanelContainer3" type="PanelContainer" parent="PoleContainer/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fmkwh")
+
+[node name="PanelContainer4" type="PanelContainer" parent="PoleContainer/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="PanelContainer5" type="PanelContainer" parent="PoleContainer/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_no78e")
+
+[node name="PanelContainer6" type="PanelContainer" parent="PoleContainer/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="PanelContainer7" type="PanelContainer" parent="PoleContainer/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="PanelContainer8" type="PanelContainer" parent="PoleContainer/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ljtdq")
+
+[node name="PanelContainer9" type="PanelContainer" parent="PoleContainer/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="PanelContainer10" type="PanelContainer" parent="PoleContainer/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="PanelContainer11" type="PanelContainer" parent="PoleContainer/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wop3v")
+
+[node name="igrok" type="TextureRect" parent="PoleContainer/GridContainer/PanelContainer11"]
+layout_mode = 2
+texture = ExtResource("3_vjs2m")
+expand_mode = 1
+
+[node name="PanelContainer12" type="PanelContainer" parent="PoleContainer/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="PanelContainer13" type="PanelContainer" parent="PoleContainer/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lc31b")
+
+[node name="PanelContainer14" type="PanelContainer" parent="PoleContainer/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="PanelContainer15" type="PanelContainer" parent="PoleContainer/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="ComandContainer" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_top = 604.0
+offset_right = 1282.0
+offset_bottom = 718.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hjkxd")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 825.0
+offset_top = 110.0
+offset_right = 1285.0
+offset_bottom = 604.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_qt7cu")
+
+[node name="VerhNadpis" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_top = 109.0
+offset_right = 824.0
+offset_bottom = 162.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vr3a4")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VerhNadpis"]
+layout_mode = 2
+
+[node name="MarginContainer3" type="MarginContainer" parent="VerhNadpis/HBoxContainer"]
+custom_minimum_size = Vector2(60, 0.1)
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 5
+
+[node name="ColorRect" type="ColorRect" parent="VerhNadpis/HBoxContainer/MarginContainer3"]
+layout_mode = 2
+color = Color(0.290196, 0.643137, 0.223529, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="VerhNadpis/HBoxContainer"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 13
+
+[node name="Nadp1" type="RichTextLabel" parent="VerhNadpis/HBoxContainer/MarginContainer"]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("1_7tnty")
+theme_override_font_sizes/normal_font_size = 22
+text = "- Начальная точка"
+tab_size = 24
+
+[node name="MarginContainer4" type="MarginContainer" parent="VerhNadpis/HBoxContainer"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 5
+
+[node name="ColorRect" type="ColorRect" parent="VerhNadpis/HBoxContainer/MarginContainer4"]
+layout_mode = 2
+color = Color(1, 0, 0.0156863, 1)
+
+[node name="MarginContainer2" type="MarginContainer" parent="VerhNadpis/HBoxContainer"]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 13
+
+[node name="Napd2" type="RichTextLabel" parent="VerhNadpis/HBoxContainer/MarginContainer2"]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("1_7tnty")
+theme_override_font_sizes/normal_font_size = 22
+text = "- Конечная точка"
+
+[node name="NizNadpis" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = -3.0
+offset_top = 550.0
+offset_right = 824.0
+offset_bottom = 602.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_xnosy")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="NizNadpis"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="NizNadpis/HBoxContainer"]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_bottom = 10
+
+[node name="ColorRect" type="ColorRect" parent="NizNadpis/HBoxContainer/MarginContainer"]
+layout_mode = 2
+color = Color(0.870588, 0.972549, 0.301961, 1)
+
+[node name="MarginContainer2" type="MarginContainer" parent="NizNadpis/HBoxContainer"]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_bottom = 10
+
+[node name="Nadp3" type="RichTextLabel" parent="NizNadpis/HBoxContainer/MarginContainer2"]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("1_7tnty")
+theme_override_font_sizes/normal_font_size = 22
+text = "- Траектория робота-противника"

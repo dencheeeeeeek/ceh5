@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3 uid="uid://cc6i08ua00j37"]
+
+[ext_resource type="Texture2D" uid="uid://dsux6flq8clob" path="res://icons/Star 9.svg" id="1_6q0k7"]
+
+[node name="Zvezda" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="Star9" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -4.0
+offset_top = -1.0
+offset_right = 235.0
+offset_bottom = 213.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_6q0k7")
+stretch_mode = 5
