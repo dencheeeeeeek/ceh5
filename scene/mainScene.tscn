@@ -1,9 +1,10 @@
-[gd_scene load_steps=7 format=3 uid="uid://dqtylltjjfqrh"]
+[gd_scene load_steps=8 format=3 uid="uid://dqtylltjjfqrh"]
 
 [ext_resource type="Script" uid="uid://ck4v6e8atjfjt" path="res://scene/main.gd" id="1_hhxvm"]
 [ext_resource type="Texture2D" uid="uid://ktyh2oqg3o6o" path="res://icons/Fon1.png" id="1_ki6c0"]
 [ext_resource type="FontFile" uid="uid://bdhj5uwx0l01" path="res://fonts/Unbounded/Unbounded-VariableFont_wght.ttf" id="2_8ifl6"]
 [ext_resource type="FontFile" uid="uid://w7x5a3i3io6y" path="res://fonts/Unbounded/static/Unbounded-ExtraBold.ttf" id="3_twn0q"]
+[ext_resource type="AudioStream" uid="uid://brqsxsjdlrjf6" path="res://muz.mp3" id="5_dx33h"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hhxvm"]
 bg_color = Color(0.933333, 0.94902, 0.960784, 1)
@@ -70,3 +71,7 @@ theme_override_fonts/font = ExtResource("3_twn0q")
 theme_override_font_sizes/font_size = 50
 theme_override_styles/normal = SubResource("StyleBoxFlat_w16ng")
 text = "ВЫХОД"
+
+[node name="MenuMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_dx33h")
+autoplay = true

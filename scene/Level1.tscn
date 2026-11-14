@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://b0rac4y58v3rt"]
+[gd_scene load_steps=24 format=3 uid="uid://b0rac4y58v3rt"]
 
 [ext_resource type="FontFile" uid="uid://mnnjavg6e7yd" path="res://fonts/Unbounded/static/Unbounded-Regular.ttf" id="1_7tnty"]
 [ext_resource type="Script" uid="uid://cb065ataweo3w" path="res://scene/level_1.gd" id="1_hjkxd"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://p4j242nfcgna" path="res://scene/comand_container.gd" id="3_oj781"]
 [ext_resource type="FontFile" uid="uid://cgxejg4ruuhvb" path="res://fonts/Onest/static/Onest-Bold.ttf" id="3_vjs2m"]
 [ext_resource type="Script" uid="uid://bbk6hqfr0kyx6" path="res://scene/panel_container.gd" id="5_m3dbj"]
+[ext_resource type="FontFile" uid="uid://rvjyxwbfq7ej" path="res://fonts/Unbounded/static/Unbounded-Bold.ttf" id="7_qt7cu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pu4bb"]
 content_margin_left = 70.0
@@ -48,6 +49,7 @@ bg_color = Color(0.145098, 0.235294, 0.47451, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_no78e"]
 bg_color = Color(0.321569, 0.45098, 0.788235, 1)
+expand_margin_bottom = 10.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ljtdq"]
 bg_color = Color(0, 0.634213, 0.961908, 1)
@@ -61,6 +63,20 @@ bg_color = Color(0.290196, 0.643137, 0.223529, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ekgsa"]
 bg_color = Color(1, 0, 0.0156863, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cy6px"]
+bg_color = Color(0.321569, 0.45098, 0.788235, 1)
+expand_margin_left = 10.0
+expand_margin_top = 5.0
+expand_margin_right = 10.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7exsb"]
+bg_color = Color(0.982151, 0, 0.354089, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
 [node name="Level1" type="Control"]
 layout_mode = 3
 anchors_preset = 0
@@ -68,6 +84,7 @@ script = ExtResource("1_hjkxd")
 
 [node name="NameLevel" type="PanelContainer" parent="."]
 layout_mode = 0
+offset_left = -1.0
 offset_right = 423.0
 offset_bottom = 109.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_pu4bb")
@@ -124,7 +141,7 @@ scale = Vector2(1, 0.72)
 theme_override_styles/panel = SubResource("StyleBoxFlat_m3dbj")
 
 [node name="EntitiesLayer" type="Node2D" parent="GameField"]
-position = Vector2(50, 100)
+position = Vector2(-80, 65.2778)
 
 [node name="GridContainer" type="GridContainer" parent="GameField"]
 layout_mode = 2
@@ -358,8 +375,8 @@ text = "ЖДАТЬ"
 
 [node name="CommandListPanel" type="PanelContainer" parent="."]
 layout_mode = 0
-offset_left = 825.0
-offset_top = 156.0
+offset_left = 823.0
+offset_top = 236.0
 offset_right = 1285.0
 offset_bottom = 604.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_qt7cu")
@@ -424,8 +441,8 @@ text = "- Робот-рабочий"
 layout_mode = 0
 offset_left = -3.0
 offset_top = 550.0
-offset_right = 824.0
-offset_bottom = 602.0
+offset_right = 823.0
+offset_bottom = 604.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_xnosy")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="NizNadpis"]
@@ -456,10 +473,10 @@ text = "- Робот-противник"
 
 [node name="PanelKnopki" type="PanelContainer" parent="."]
 layout_mode = 0
-offset_left = 824.0
+offset_left = 823.0
 offset_top = 109.0
 offset_right = 1280.0
-offset_bottom = 145.0
+offset_bottom = 171.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_no78e")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="PanelKnopki"]
@@ -521,10 +538,19 @@ theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_ekgsa")
 text = "2"
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="ExitContainer" type="PanelContainer" parent="."]
 layout_mode = 0
-offset_left = 825.0
-offset_top = 145.0
-offset_right = 1281.0
-offset_bottom = 156.0
-color = Color(0.321569, 0.45098, 0.788235, 1)
+offset_left = 833.0
+offset_top = 181.0
+offset_right = 1273.0
+offset_bottom = 237.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_cy6px")
+
+[node name="ButtonExit" type="Button" parent="ExitContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_qt7cu")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_7exsb")
+text = "Выйти"
+
+[connection signal="pressed" from="ExitContainer/ButtonExit" to="." method="_on_button_exit_pressed"]

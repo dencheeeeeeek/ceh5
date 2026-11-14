@@ -3,7 +3,7 @@
 		{
 			"id": 1,
 			"scene_path": "res://scenes/Level1.tscn",
-			"stars_earned": 0,
+			"stars_earned": 3,
 			"grid_columns": 7,
 			"total_cells": 49
 		},
