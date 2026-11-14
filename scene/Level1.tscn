@@ -1,8 +1,11 @@
-[gd_scene load_steps=17 format=3 uid="uid://b0rac4y58v3rt"]
+[gd_scene load_steps=21 format=3 uid="uid://b0rac4y58v3rt"]
 
 [ext_resource type="FontFile" uid="uid://mnnjavg6e7yd" path="res://fonts/Unbounded/static/Unbounded-Regular.ttf" id="1_7tnty"]
+[ext_resource type="Script" uid="uid://cb065ataweo3w" path="res://scene/level_1.gd" id="1_hjkxd"]
 [ext_resource type="PackedScene" uid="uid://cc6i08ua00j37" path="res://scene/zvezda.tscn" id="2_pu4bb"]
-[ext_resource type="Texture2D" uid="uid://dqx14ftld1atp" path="res://scene/36eb8bed83a11f19c8702f5c34e7170_1.jpeg" id="3_vjs2m"]
+[ext_resource type="Script" uid="uid://p4j242nfcgna" path="res://scene/comand_container.gd" id="3_oj781"]
+[ext_resource type="FontFile" uid="uid://cgxejg4ruuhvb" path="res://fonts/Onest/static/Onest-Bold.ttf" id="3_vjs2m"]
+[ext_resource type="Script" uid="uid://bbk6hqfr0kyx6" path="res://scene/panel_container.gd" id="5_m3dbj"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pu4bb"]
 content_margin_left = 70.0
@@ -20,27 +23,19 @@ content_margin_top = 8.0
 bg_color = Color(0.533333, 0.682353, 0.823529, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m3dbj"]
-content_margin_left = 100.0
+content_margin_left = 50.0
 content_margin_top = 100.0
 bg_color = Color(0.145098, 0.235294, 0.47451, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fmkwh"]
-bg_color = Color(0.870588, 0.972549, 0.301961, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_no78e"]
-bg_color = Color(1, 0, 0.0156863, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ljtdq"]
-bg_color = Color(0.870588, 0.972549, 0.301961, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wop3v"]
-bg_color = Color(0.290196, 0.643137, 0.223529, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lc31b"]
-bg_color = Color(0.870588, 0.972549, 0.301961, 1)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hjkxd"]
 bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fmkwh"]
+bg_color = Color(0.40408, 0.596296, 0.931834, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qt7cu"]
 bg_color = Color(0.321569, 0.45098, 0.788235, 1)
@@ -51,9 +46,25 @@ bg_color = Color(0.145098, 0.235294, 0.47451, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xnosy"]
 bg_color = Color(0.145098, 0.235294, 0.47451, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_no78e"]
+bg_color = Color(0.321569, 0.45098, 0.788235, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ljtdq"]
+bg_color = Color(0, 0.634213, 0.961908, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wop3v"]
+bg_color = Color(9.62615e-08, 0.400855, 0.615801, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lc31b"]
+bg_color = Color(0.290196, 0.643137, 0.223529, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ekgsa"]
+bg_color = Color(1, 0, 0.0156863, 1)
+
 [node name="Level1" type="Control"]
 layout_mode = 3
 anchors_preset = 0
+script = ExtResource("1_hjkxd")
 
 [node name="NameLevel" type="PanelContainer" parent="."]
 layout_mode = 0
@@ -104,7 +115,7 @@ layout_mode = 2
 [node name="Zvezda3" parent="ZvezdContainer/HBoxContainer" instance=ExtResource("2_pu4bb")]
 layout_mode = 2
 
-[node name="PoleContainer" type="PanelContainer" parent="."]
+[node name="GameField" type="PanelContainer" parent="."]
 layout_mode = 0
 offset_top = 160.0
 offset_right = 824.0
@@ -112,94 +123,247 @@ offset_bottom = 703.0
 scale = Vector2(1, 0.72)
 theme_override_styles/panel = SubResource("StyleBoxFlat_m3dbj")
 
-[node name="GridContainer" type="GridContainer" parent="PoleContainer"]
-layout_mode = 2
-columns = 5
+[node name="EntitiesLayer" type="Node2D" parent="GameField"]
+position = Vector2(50, 100)
 
-[node name="PanelContainer" type="PanelContainer" parent="PoleContainer/GridContainer"]
+[node name="GridContainer" type="GridContainer" parent="GameField"]
+layout_mode = 2
+columns = 7
+
+[node name="PanelContainer" type="PanelContainer" parent="GameField/GridContainer"]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="PanelContainer2" type="PanelContainer" parent="PoleContainer/GridContainer"]
+[node name="PanelContainer2" type="PanelContainer" parent="GameField/GridContainer"]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="PanelContainer3" type="PanelContainer" parent="PoleContainer/GridContainer"]
-custom_minimum_size = Vector2(100, 100)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_fmkwh")
-
-[node name="PanelContainer4" type="PanelContainer" parent="PoleContainer/GridContainer"]
+[node name="PanelContainer3" type="PanelContainer" parent="GameField/GridContainer"]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="PanelContainer5" type="PanelContainer" parent="PoleContainer/GridContainer"]
-custom_minimum_size = Vector2(100, 100)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_no78e")
-
-[node name="PanelContainer6" type="PanelContainer" parent="PoleContainer/GridContainer"]
+[node name="PanelContainer4" type="PanelContainer" parent="GameField/GridContainer"]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="PanelContainer7" type="PanelContainer" parent="PoleContainer/GridContainer"]
+[node name="PanelContainer5" type="PanelContainer" parent="GameField/GridContainer"]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="PanelContainer8" type="PanelContainer" parent="PoleContainer/GridContainer"]
-custom_minimum_size = Vector2(100, 100)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_ljtdq")
-
-[node name="PanelContainer9" type="PanelContainer" parent="PoleContainer/GridContainer"]
+[node name="PanelContainer6" type="PanelContainer" parent="GameField/GridContainer"]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="PanelContainer10" type="PanelContainer" parent="PoleContainer/GridContainer"]
+[node name="PanelContainer7" type="PanelContainer" parent="GameField/GridContainer"]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="PanelContainer11" type="PanelContainer" parent="PoleContainer/GridContainer"]
-custom_minimum_size = Vector2(100, 100)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_wop3v")
-
-[node name="igrok" type="TextureRect" parent="PoleContainer/GridContainer/PanelContainer11"]
-layout_mode = 2
-texture = ExtResource("3_vjs2m")
-expand_mode = 1
-
-[node name="PanelContainer12" type="PanelContainer" parent="PoleContainer/GridContainer"]
+[node name="PanelContainer8" type="PanelContainer" parent="GameField/GridContainer"]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="PanelContainer13" type="PanelContainer" parent="PoleContainer/GridContainer"]
-custom_minimum_size = Vector2(100, 100)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_lc31b")
-
-[node name="PanelContainer14" type="PanelContainer" parent="PoleContainer/GridContainer"]
+[node name="PanelContainer9" type="PanelContainer" parent="GameField/GridContainer"]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="PanelContainer15" type="PanelContainer" parent="PoleContainer/GridContainer"]
+[node name="PanelContainer10" type="PanelContainer" parent="GameField/GridContainer"]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="ComandContainer" type="PanelContainer" parent="."]
+[node name="PanelContainer11" type="PanelContainer" parent="GameField/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="PanelContainer12" type="PanelContainer" parent="GameField/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="PanelContainer13" type="PanelContainer" parent="GameField/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="PanelContainer14" type="PanelContainer" parent="GameField/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="PanelContainer15" type="PanelContainer" parent="GameField/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="PanelContainer16" type="PanelContainer" parent="GameField/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="PanelContainer17" type="PanelContainer" parent="GameField/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="PanelContainer18" type="PanelContainer" parent="GameField/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="PanelContainer19" type="PanelContainer" parent="GameField/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="PanelContainer20" type="PanelContainer" parent="GameField/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="PanelContainer21" type="PanelContainer" parent="GameField/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="PanelContainer22" type="PanelContainer" parent="GameField/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="GameField/GridContainer/PanelContainer22"]
+layout_mode = 2
+
+[node name="PanelContainer23" type="PanelContainer" parent="GameField/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="PanelContainer24" type="PanelContainer" parent="GameField/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="PanelContainer25" type="PanelContainer" parent="GameField/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="PanelContainer26" type="PanelContainer" parent="GameField/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="PanelContainer27" type="PanelContainer" parent="GameField/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="PanelContainer28" type="PanelContainer" parent="GameField/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="ComandContainer" type="PanelContainer" parent="." node_paths=PackedStringArray("target_panel")]
 layout_mode = 0
 offset_top = 604.0
 offset_right = 1282.0
 offset_bottom = 718.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_hjkxd")
+script = ExtResource("3_oj781")
+target_panel = NodePath("../CommandListPanel")
 
-[node name="PanelContainer" type="PanelContainer" parent="."]
+[node name="HBoxContainer" type="HBoxContainer" parent="ComandContainer"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="ComandContainer/HBoxContainer"]
+custom_minimum_size = Vector2(200, 10)
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Vpered" type="Button" parent="ComandContainer/HBoxContainer/MarginContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_vjs2m")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_fmkwh")
+text = "ВПЕРЕД"
+
+[node name="MarginContainer2" type="MarginContainer" parent="ComandContainer/HBoxContainer"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Up" type="Button" parent="ComandContainer/HBoxContainer/MarginContainer2"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_vjs2m")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_fmkwh")
+text = "ВВЕРХ"
+
+[node name="MarginContainer3" type="MarginContainer" parent="ComandContainer/HBoxContainer"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Down" type="Button" parent="ComandContainer/HBoxContainer/MarginContainer3"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_vjs2m")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_fmkwh")
+text = "ВНИЗ"
+
+[node name="MarginContainer4" type="MarginContainer" parent="ComandContainer/HBoxContainer"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Left" type="Button" parent="ComandContainer/HBoxContainer/MarginContainer4"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_vjs2m")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_fmkwh")
+text = "ВЛЕВО"
+
+[node name="MarginContainer5" type="MarginContainer" parent="ComandContainer/HBoxContainer"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Right" type="Button" parent="ComandContainer/HBoxContainer/MarginContainer5"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_vjs2m")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_fmkwh")
+text = "ВПРАВО"
+
+[node name="MarginContainer6" type="MarginContainer" parent="ComandContainer/HBoxContainer"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Grab" type="Button" parent="ComandContainer/HBoxContainer/MarginContainer6"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_vjs2m")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_fmkwh")
+text = "ВЗЯТЬ
+(ПОЛ.)"
+
+[node name="MarginContainer7" type="MarginContainer" parent="ComandContainer/HBoxContainer"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Wait" type="Button" parent="ComandContainer/HBoxContainer/MarginContainer7"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_vjs2m")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_fmkwh")
+text = "ЖДАТЬ"
+
+[node name="CommandListPanel" type="PanelContainer" parent="."]
 layout_mode = 0
 offset_left = 825.0
-offset_top = 110.0
+offset_top = 156.0
 offset_right = 1285.0
 offset_bottom = 604.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_qt7cu")
+script = ExtResource("5_m3dbj")
 
 [node name="VerhNadpis" type="PanelContainer" parent="."]
 layout_mode = 0
@@ -231,7 +395,7 @@ theme_override_constants/margin_top = 13
 layout_mode = 2
 theme_override_fonts/normal_font = ExtResource("1_7tnty")
 theme_override_font_sizes/normal_font_size = 22
-text = "- Начальная точка"
+text = "- Робот-перевозчик"
 tab_size = 24
 
 [node name="MarginContainer4" type="MarginContainer" parent="VerhNadpis/HBoxContainer"]
@@ -254,7 +418,7 @@ theme_override_constants/margin_top = 13
 layout_mode = 2
 theme_override_fonts/normal_font = ExtResource("1_7tnty")
 theme_override_font_sizes/normal_font_size = 22
-text = "- Конечная точка"
+text = "- Робот-рабочий"
 
 [node name="NizNadpis" type="PanelContainer" parent="."]
 layout_mode = 0
@@ -288,4 +452,79 @@ theme_override_constants/margin_bottom = 10
 layout_mode = 2
 theme_override_fonts/normal_font = ExtResource("1_7tnty")
 theme_override_font_sizes/normal_font_size = 22
-text = "- Траектория робота-противника"
+text = "- Робот-противник"
+
+[node name="PanelKnopki" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 824.0
+offset_top = 109.0
+offset_right = 1280.0
+offset_bottom = 145.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_no78e")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelKnopki"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelKnopki/HBoxContainer"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_bottom = 1
+
+[node name="ButtonStart" type="Button" parent="PanelKnopki/HBoxContainer/MarginContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_7tnty")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_ljtdq")
+text = "НАЧАТЬ"
+
+[node name="MarginContainer3" type="MarginContainer" parent="PanelKnopki/HBoxContainer"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_bottom = 1
+
+[node name="ButtonSbros" type="Button" parent="PanelKnopki/HBoxContainer/MarginContainer3"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_7tnty")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_wop3v")
+text = "СБРОС"
+
+[node name="MarginContainer2" type="MarginContainer" parent="PanelKnopki/HBoxContainer"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_bottom = 1
+
+[node name="ButtonOne" type="Button" parent="PanelKnopki/HBoxContainer/MarginContainer2"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_7tnty")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_lc31b")
+text = "1"
+
+[node name="MarginContainer4" type="MarginContainer" parent="PanelKnopki/HBoxContainer"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_bottom = 1
+
+[node name="ButtonTwo" type="Button" parent="PanelKnopki/HBoxContainer/MarginContainer4"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_7tnty")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_ekgsa")
+text = "2"
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 825.0
+offset_top = 145.0
+offset_right = 1281.0
+offset_bottom = 156.0
+color = Color(0.321569, 0.45098, 0.788235, 1)

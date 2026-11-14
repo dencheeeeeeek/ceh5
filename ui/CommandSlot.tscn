@@ -1,0 +1,37 @@
+[gd_scene load_steps=4 format=3 uid="uid://chpwjp3yyg13p"]
+
+[ext_resource type="Script" uid="uid://3vfah0tp20ub" path="res://ui/command_slot.gd" id="1_tiooo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tiooo"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(1.10701e-06, 0.392026, 0.486747, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q6wfk"]
+bg_color = Color(0, 0.418891, 0.287701, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="CommandSlot" type="PanelContainer"]
+custom_minimum_size = Vector2(250, 50)
+theme_override_styles/panel = SubResource("StyleBoxFlat_tiooo")
+script = ExtResource("1_tiooo")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="CmdLabel" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "dasdas"
+
+[node name="DeleteBtn" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_q6wfk")
+text = "Удалить"
