@@ -1,33 +1,35 @@
 extends Control
 
-# --- ССЫЛКИ НА УЗЛЫ ---
 @onready var palette = find_child("ComandContainer", true, false)
 @onready var panel_knopki = find_child("PanelKnopki", true, false)
 @onready var list_panel = find_child("CommandListPanel", true, false)
 @onready var grid = find_child("GridContainer", true, false)
 @onready var entities_layer = find_child("EntitiesLayer", true, false)
+@onready var zvezd_container = find_child("ZvezdContainer", true, false)
+@onready var takts_label = find_child("Takts", true, false)
 
-# --- ДАННЫЕ ---
 var robots_data = {}
 var active_robot_id = 1
 
-# --- СУЩНОСТИ ---
 var sprite_red: Sprite2D
 var sprite_green: Sprite2D
 var sprite_yellow1: Sprite2D
 var sprite_yellow2: Sprite2D
 var sprite_stanok: Sprite2D
 
-# --- МАРКЕРЫ ---
 var target_marker: Sprite2D
 var target_border: Sprite2D
 var stanok_border: Sprite2D
 var target_label: Label
 
-# --- ПОЗИЦИИ И СЕТКА (7 колонок, 4 строки) ---
 const GRID_SIZE = 28
 const COLS = 7
 const CELL_SIZE = 100.0
+
+# Цвет для заработанной звезды (тот самый 4D6FC4)
+const STAR_COLOR = Color("#4D6FC4")
+# Цвет для пустой/незаработанной звезды (можно поменять на серый)
+const STAR_EMPTY_COLOR = Color(0.3, 0.3, 0.3, 0.5)
 
 var start_positions = {
 	"red": 10,
@@ -39,11 +41,9 @@ var start_positions = {
 }
 var positions = {}
 
-# --- ПАТРУЛИ ---
 var patrol_y1 = [7, 8, 9, 10, 11, 12, 13, 12, 11, 10, 9, 8] 
 var patrol_y2 = [21, 22, 23, 24, 25, 26, 27, 26, 25, 24, 23, 22]
 
-# --- ШРИФТЫ ---
 var custom_font = preload("res://fonts/Onest/static/Onest-Regular.ttf")
 var translate_cmd = {
 	"Vpered": "Вперед", "Up": "Вверх", "Down": "Вниз", 
@@ -51,7 +51,6 @@ var translate_cmd = {
 	"Make": "Изготовить"
 }
 
-# --- СИМУЛЯЦИЯ ---
 var stanok_has_detail: bool = false
 var has_grabbed: bool = false
 
@@ -60,19 +59,11 @@ func _ready():
 	assert(grid.get_child_count() == GRID_SIZE, "Сетка должна содержать ровно 28 клеток!")
 	
 	if entities_layer is Control:
-		push_error("ВНИМАНИЕ: entities_layer должен быть Node2D, иначе позиционирование спрайтов сломается!")
+		push_error("ВНИМАНИЕ: entities_layer должен быть Node2D!")
 		
-	print("Размер клетки: ", grid.get_child(0).get_global_rect().size)
-	print("Целевая клетка: ", start_positions["target"], " (row=", start_positions["target"] / COLS, ", col=", start_positions["target"] % COLS, ")")
-
-	for key in start_positions.keys():
-		if key != "target" and start_positions[key] == start_positions["target"]:
-			push_error("ОШИБКА: Цель совпадает со стартом " + key)
-	
 	robots_data[1] = {"name": "Перевозчик (Green)", "commands": []}
 	robots_data[2] = {"name": "Рабочий (Red)", "commands": []}
 	
-	# UI
 	if palette:
 		palette.command_added_to_active_robot.connect(_on_command_added)
 	if list_panel:
@@ -95,18 +86,17 @@ func _ready():
 	switch_robot(1)
 	setup_sprites()
 	
-	# --- БАГ 1: ОТЛОЖЕННАЯ РАССТАНОВКА ---
-	# Ждем, пока GridContainer посчитает layout (2 кадра для надежности)
-	await get_tree().process_frame
-	await get_tree().process_frame
+	_load_stars_from_json()
 	
+	await get_tree().process_frame
+	await get_tree().process_frame
 	reset_positions()
+	_update_takts_ui(0)
 	
 	if grid and not grid.resized.is_connected(_on_grid_resized):
 		grid.resized.connect(_on_grid_resized)
 
-	# Подсказка при старте
-	_show_ui_message("Задача: изготовить деталь (красный),\nзабрать её (зелёный на клетке станка)\nи привезти в красную клетку", Color.WHITE, 4.0)
+	_show_ui_message("Задача: изготовить деталь (красный),\nподойти к станку РЯДОМ и нажать Взять,\nзатем привезти в красную клетку", Color.WHITE, 4.0)
 
 func _on_grid_resized():
 	if positions.size() > 0:
@@ -137,15 +127,13 @@ func _on_reset_pressed():
 	robots_data[active_robot_id]["commands"].clear()
 	reset_positions()
 	update_ui()
+	_update_takts_ui(0)
 
 func update_ui():
 	if list_panel:
 		var cmds = robots_data[active_robot_id]["commands"]
 		list_panel.draw_commands(cmds, translate_cmd, custom_font)
 
-# ==========================================
-# ГЕНЕРАЦИЯ ТЕКСТУР
-# ==========================================
 func _make_solid_texture(size: int, color: Color) -> ImageTexture:
 	var img = Image.create(size, size, false, Image.FORMAT_RGBA8)
 	img.fill(color)
@@ -160,17 +148,13 @@ func _make_border_texture(size: int, thickness: int, color: Color) -> ImageTextu
 				img.set_pixel(x, y, color)
 	return ImageTexture.create_from_image(img)
 
-# ==========================================
-# СПАВН И ПОЗИЦИОНИРОВАНИЕ
-# ==========================================
 func setup_sprites():
 	var tex_red = load("res://icons/red.png")
 	var tex_green = load("res://icons/green.png")
 	var tex_yellow = load("res://icons/yellow.png")
 	var tex_stanok = load("res://icons/stanok.png")
 	
-	if tex_stanok == null:
-		tex_stanok = _make_solid_texture(100, Color(0.5, 0.5, 0.5))
+	if tex_stanok == null: tex_stanok = _make_solid_texture(100, Color(0.5, 0.5, 0.5))
 	
 	sprite_red = Sprite2D.new(); sprite_red.texture = tex_red; entities_layer.add_child(sprite_red)
 	sprite_green = Sprite2D.new(); sprite_green.texture = tex_green; entities_layer.add_child(sprite_green)
@@ -193,7 +177,6 @@ func setup_sprites():
 	target_border.z_index = -1
 	entities_layer.add_child(target_border)
 	
-	# Оставляем только подпись ЦЕЛЬ, станок без текста (Баг 2)
 	target_label = Label.new()
 	target_label.text = "ЦЕЛЬ"
 	target_label.add_theme_font_override("font", custom_font)
@@ -210,7 +193,6 @@ func setup_sprites():
 	_scale_to_100(sprite_yellow2, tex_yellow)
 	_scale_to_100(sprite_stanok, tex_stanok)
 	
-	# Первичная расстановка (может упасть в 0,0, но затем _ready пересчитает)
 	reset_positions()
 
 func _scale_to_100(sprite: Sprite2D, tex: Texture2D):
@@ -230,32 +212,33 @@ func _update_sprites_visual():
 	move_entity_to_cell(sprite_yellow1, positions["yellow1"])
 	move_entity_to_cell(sprite_yellow2, positions["yellow2"])
 	move_entity_to_cell(sprite_stanok, positions["stanok"])
-	
 	move_entity_to_cell(stanok_border, positions["stanok"])
 	move_entity_to_cell(target_marker, start_positions["target"])
 	move_entity_to_cell(target_border, start_positions["target"])
 
 func move_entity_to_cell(entity: Node2D, cell_index: int):
-	# --- БАГ 1: ЗАЩИТА ОТ НУЛЕВОГО LAYOUT ---
 	if not grid or not entity or cell_index < 0 or cell_index >= GRID_SIZE: return
 	var cell = grid.get_child(cell_index)
 	if not cell: return
 	var cell_rect = cell.get_global_rect()
-	if cell_rect.size.x <= 0.0 or cell_rect.size.y <= 0.0:
-		return # Контейнер еще не посчитал размеры
+	if cell_rect.size.x <= 0.0 or cell_rect.size.y <= 0.0: return
 	entity.global_position = cell_rect.position + (cell_rect.size / 2)
 
-# --- БАГ 2: ВИЗУАЛЬНОЕ СОСТОЯНИЕ СТАНКА (БЕЗ ТЕКСТА) ---
 func _update_stanok_visual():
 	if sprite_stanok:
 		if stanok_has_detail:
-			sprite_stanok.modulate = Color(0.4, 1.0, 0.4, 1.0) # Зеленоватый
+			sprite_stanok.modulate = Color(0.4, 1.0, 0.4, 1.0)
 		else:
-			sprite_stanok.modulate = Color(1, 1, 1, 1) # Обычный
+			sprite_stanok.modulate = Color(1, 1, 1, 1)
 
-# ==========================================
-# СИМУЛЯЦИЯ (ТАКТЫ)
-# ==========================================
+func _is_adjacent_to_stanok(cell: int) -> bool:
+	var stanok = start_positions["stanok"]
+	var r = cell / COLS
+	var c = cell % COLS
+	var sr = stanok / COLS
+	var sc = stanok % COLS
+	return (abs(r - sr) + abs(c - sc)) == 1
+
 func _on_start_pressed():
 	reset_positions()
 	
@@ -271,11 +254,9 @@ func _on_start_pressed():
 	var red_make_progress = 0
 	
 	while (green_tick < green_cmds.size() or red_tick < red_cmds.size()) and total_tick < 50:
-		
 		var g_cmd = green_cmds[green_tick] if green_tick < green_cmds.size() else "Wait"
 		var r_cmd = red_cmds[red_tick] if red_tick < red_cmds.size() else "Wait"
 		
-		# --- ЛОГИКА КРАСНОГО ---
 		if red_make_progress > 0:
 			red_make_progress = 0
 			stanok_has_detail = true
@@ -286,7 +267,6 @@ func _on_start_pressed():
 		elif r_cmd == "Wait" or r_cmd == "":
 			red_tick += 1
 			
-		# --- ЛОГИКА ЗЕЛЕНОГО ---
 		var next_positions = positions.duplicate()
 		var g_idx = next_positions["green"]
 		var col = g_idx % COLS
@@ -301,31 +281,24 @@ func _on_start_pressed():
 			"Right": 
 				if col < COLS - 1: g_idx += 1
 			"Grab":
-				# --- БАГ 3: ОТЛАДКА И ПРОВЕРКА GRAB ---
-				print("Grab: g_idx=", g_idx, " stanok=", positions["stanok"], " has_detail=", stanok_has_detail)
-				if g_idx == positions["stanok"]:
-					if stanok_has_detail:
-						has_grabbed = true
-						stanok_has_detail = false
-						_update_stanok_visual()
-						print(">>> ДЕТАЛЬ ЗАБРАНА! <<<")
-					else:
-						print("Grab: деталь ещё не готова")
+				if stanok_has_detail and _is_adjacent_to_stanok(g_idx):
+					has_grabbed = true
+					stanok_has_detail = false
+					_update_stanok_visual()
+					print(">>> ДЕТАЛЬ ЗАБРАНА (рядом со станком)! <<<")
 				else:
-					print("Grab: зелёный не на клетке станка! g_idx=", g_idx, " stanok=", positions["stanok"])
+					print("Grab: нельзя (не рядом со станком или деталь не готова)")
 		
 		if g_idx != next_positions["green"]:
 			next_positions["green"] = g_idx
 			
 		green_tick += 1
 		
-		# --- ПАТРУЛИ ---
 		next_positions["yellow1"] = patrol_y1[total_tick % patrol_y1.size()]
 		next_positions["yellow2"] = patrol_y2[total_tick % patrol_y2.size()]
 		
 		print("TICK ", total_tick, " | green=", positions["green"], " | red=", positions["red"], " | detail=", stanok_has_detail, " | grabbed=", has_grabbed)
-		
-		# --- ПРОВЕРКА КОЛЛИЗИЙ (БАГ 3: ТОЛЬКО ПРИ ВХОДЕ) ---
+		_update_takts_ui(total_tick+1)
 		var crash_reason = check_collisions(next_positions)
 		if crash_reason != "":
 			trigger_crash(crash_reason)
@@ -334,23 +307,21 @@ func _on_start_pressed():
 		positions = next_positions
 		_update_sprites_visual()
 		
-		# Проверка победы
 		if has_grabbed and positions["green"] == start_positions["target"]:
-			trigger_win(total_tick + 1)
+			_trigger_win_logic(total_tick + 1)
 			return
 			
-		await get_tree().create_timer(0.5).timeout
+		await get_tree().create_timer(1.0).timeout
 		total_tick += 1
 		
 	print("--- Конец симуляции. Деталь не доставлена. ---")
 
 func check_collisions(new_pos: Dictionary) -> String:
-	# --- БАГ 3: ПРОВЕРКА ТОЛЬКО ПРИ ПЕРЕХОДЕ (ВХОДЕ) ---
 	if new_pos["green"] != positions["green"]:
+		if new_pos["green"] == positions["stanok"]:
+			return "врезался в станок!"
 		if new_pos["green"] == positions["red"]:
 			return "врезался в Красного!"
-		if new_pos["green"] == positions["stanok"] and not has_grabbed:
-			return "врезался в станок (нет команды Grab)!"
 		
 	var units = ["green", "yellow1", "yellow2"]
 	for i in range(units.size()):
@@ -361,27 +332,78 @@ func check_collisions(new_pos: Dictionary) -> String:
 				return u1 + " и " + u2 + " столкнулись!"
 			if positions[u1] == new_pos[u2] and positions[u2] == new_pos[u1]:
 				return u1 + " и " + u2 + " поменялись местами!"
-				
 	return ""
 
-# ==========================================
-# UI, СОБЫТИЯ И JSON
-# ==========================================
+func calculate_stars(green_count: int, red_count: int) -> int:
+	var total = green_count + red_count
+	if total <= 10: return 3
+	elif total <= 15: return 2
+	else: return 1
+
+# ... (начало скрипта без изменений) ...
+
+# Замени ТОЛЬКО эту функцию в Level1.gd:
+func _update_zvezd_container(stars: int):
+	if not zvezd_container: return
+	
+	var star_nodes = []
+	
+	# Ищем все TextureRect внутри контейнера (звезды)
+	for child in zvezd_container.find_children("*", "TextureRect", true, false):
+		star_nodes.append(child)
+		
+	# Если звезды - это Sprite2D
+	if star_nodes.is_empty():
+		for child in zvezd_container.find_children("*", "Sprite2D", true, false):
+			star_nodes.append(child)
+			
+	# Если звезды - это просто Control / ColorRect
+	if star_nodes.is_empty():
+		for child in zvezd_container.find_children("*", "Control", true, false):
+			star_nodes.append(child)
+
+	# Если нашли звезды, красим их по порядку
+	for i in range(min(star_nodes.size(), 3)):
+		var zvezda = star_nodes[i]
+		if i < stars:
+			zvezda.modulate = STAR_COLOR # Цвет 4D6FC4
+		else:
+			zvezda.modulate = STAR_EMPTY_COLOR # Тусклый
+			
+	print("Найдено звезд: ", star_nodes.size(), " | Закрашено: ", stars)
+
+func _load_stars_from_json():
+	var path = "res://levels.json"
+	if not OS.has_feature("editor"): path = "user://levels.json"
+	if not FileAccess.file_exists(path): return
+	
+	var file = FileAccess.open(path, FileAccess.READ)
+	var data = JSON.parse_string(file.get_as_text())
+	if data and "levels" in data:
+		for level in data["levels"]:
+			if int(level["id"]) == 1:
+				var stars = int(level.get("stars_earned", 0))
+				_update_zvezd_container(stars)
+				break
+
 func trigger_crash(reason: String):
 	print("=== АВАРИЯ: ", reason, " ===")
 	_show_ui_message("АВАРИЯ!\n" + reason, Color.RED)
+	_update_takts_ui(0)
 	reset_positions()
 
-func trigger_win(ticks_taken: int):
+func _trigger_win_logic(ticks_taken: int):
 	print("=== ПОБЕДА! Тактов: ", ticks_taken, " ===")
 	
-	var stars = 1
-	if ticks_taken <= 8: stars = 3
-	elif ticks_taken <= 14: stars = 2
+	var green_count = robots_data[1]["commands"].size()
+	var red_count = robots_data[2]["commands"].size()
+	var stars = calculate_stars(green_count, red_count)
 	
 	_show_ui_message("УРОВЕНЬ ПРОЙДЕН!\nТактов: " + str(ticks_taken) + ", Звёзд: " + str(stars), Color.GREEN)
 	save_stars(1, stars) 
+	_update_zvezd_container(stars)
 	reset_positions()
+	_update_takts_ui(0)
 
 func _show_ui_message(text: String, color: Color, duration: float = 2.5):
 	var canvas = CanvasLayer.new()
@@ -405,9 +427,19 @@ func _show_ui_message(text: String, color: Color, duration: float = 2.5):
 		canvas.queue_free()
 
 func save_stars(level_id: int, stars: int):
+	# Функция для записи в JSON с проверкой на рекорд
 	var path = "res://levels.json"
-	if not OS.has_feature("editor"):
-		path = "user://levels.json"
+	if not OS.has_feature("editor"): path = "user://levels.json"
+	
+	# Если user:// не существует, копируем из res://
+	if not FileAccess.file_exists(path) and OS.has_feature("editor") == false:
+		var default_file = FileAccess.open("res://levels.json", FileAccess.READ)
+		if default_file:
+			var default_data = default_file.get_as_text()
+			var new_file = FileAccess.open(path, FileAccess.WRITE)
+			new_file.store_string(default_data)
+			new_file.close()
+	
 	if not FileAccess.file_exists(path): return
 		
 	var file = FileAccess.open(path, FileAccess.READ)
@@ -421,4 +453,15 @@ func save_stars(level_id: int, stars: int):
 					level["stars_earned"] = stars
 					var save_file = FileAccess.open(path, FileAccess.WRITE)
 					save_file.store_string(JSON.stringify(data, "\t"))
+					save_file.close()
+					print(">>> ЗВЕЗДЫ СОХРАНЕНЫ В JSON: ", stars, " <<<")
 				break
+
+
+func _on_button_exit_pressed() -> void:
+	get_tree().change_scene_to_file("res://scene/mainLevel.tscn") # Replace with function body.
+func _update_takts_ui(tick: int):
+	if takts_label:
+		takts_label.text = "Такт: " + str(tick)
+	else:
+		print("ВНИМАНИЕ: Label 'Takts' не найден!")

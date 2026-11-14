@@ -1,10 +1,11 @@
-[gd_scene load_steps=9 format=3 uid="uid://dk3rsj2af6abj"]
+[gd_scene load_steps=10 format=3 uid="uid://dk3rsj2af6abj"]
 
 [ext_resource type="Script" uid="uid://p5ouclqieefj" path="res://scene/main_levelscript.gd" id="1_70d3o"]
 [ext_resource type="Texture2D" uid="uid://dkndxni1ori3r" path="res://icons/Fon2.png" id="1_tc78l"]
 [ext_resource type="FontFile" uid="uid://rvjyxwbfq7ej" path="res://fonts/Unbounded/static/Unbounded-Bold.ttf" id="2_biyvu"]
 [ext_resource type="FontFile" uid="uid://cgxejg4ruuhvb" path="res://fonts/Onest/static/Onest-Bold.ttf" id="3_70d3o"]
 [ext_resource type="PackedScene" uid="uid://cc6i08ua00j37" path="res://scene/zvezda.tscn" id="4_biyvu"]
+[ext_resource type="Texture2D" uid="uid://c050lp4h8foci" path="res://Frame 38.png" id="6_i5fw3"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_41kpi"]
 content_margin_left = 95.0
@@ -319,7 +320,20 @@ layout_mode = 2
 custom_minimum_size = Vector2(92, 64)
 layout_mode = 2
 
+[node name="PanelExit" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_left = 1170.0
+offset_top = 25.0
+offset_right = 1262.0
+offset_bottom = 117.0
+
+[node name="Button" type="Button" parent="PanelExit"]
+layout_mode = 2
+icon = ExtResource("6_i5fw3")
+
 [connection signal="pressed" from="PanelMain1/HBoxContainer/ContainerButton/ButtonLevel1" to="." method="_on_button_level_1_pressed"]
 [connection signal="pressed" from="PanelMain2/HBoxContainer/ContainerButton/ButtonLevel2" to="." method="_on_button_level_2_pressed"]
 [connection signal="pressed" from="PanelMain3/HBoxContainer/ContainerButton/ButtonLevel3" to="." method="_on_button_level_3_pressed"]
 [connection signal="pressed" from="PanelMain4/HBoxContainer/ContainerButton/ButtonLevel4" to="." method="_on_button_level_4_pressed"]
+[connection signal="pressed" from="PanelExit/Button" to="." method="_on_button_pressed"]

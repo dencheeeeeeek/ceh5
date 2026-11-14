@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://b0rac4y58v3rt"]
+[gd_scene load_steps=25 format=3 uid="uid://b0rac4y58v3rt"]
 
 [ext_resource type="FontFile" uid="uid://mnnjavg6e7yd" path="res://fonts/Unbounded/static/Unbounded-Regular.ttf" id="1_7tnty"]
 [ext_resource type="Script" uid="uid://cb065ataweo3w" path="res://scene/level_1.gd" id="1_hjkxd"]
@@ -7,6 +7,7 @@
 [ext_resource type="FontFile" uid="uid://cgxejg4ruuhvb" path="res://fonts/Onest/static/Onest-Bold.ttf" id="3_vjs2m"]
 [ext_resource type="Script" uid="uid://bbk6hqfr0kyx6" path="res://scene/panel_container.gd" id="5_m3dbj"]
 [ext_resource type="FontFile" uid="uid://rvjyxwbfq7ej" path="res://fonts/Unbounded/static/Unbounded-Bold.ttf" id="7_qt7cu"]
+[ext_resource type="AudioStream" uid="uid://brqsxsjdlrjf6" path="res://muz.mp3" id="8_vr3a4"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pu4bb"]
 content_margin_left = 70.0
@@ -25,7 +26,7 @@ bg_color = Color(0.533333, 0.682353, 0.823529, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m3dbj"]
 content_margin_left = 50.0
-content_margin_top = 100.0
+content_margin_top = 50.0
 bg_color = Color(0.145098, 0.235294, 0.47451, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hjkxd"]
@@ -552,5 +553,10 @@ theme_override_fonts/font = ExtResource("7_qt7cu")
 theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxFlat_7exsb")
 text = "Выйти"
+
+[node name="MenuMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_vr3a4")
+volume_db = -4.76
+autoplay = true
 
 [connection signal="pressed" from="ExitContainer/ButtonExit" to="." method="_on_button_exit_pressed"]

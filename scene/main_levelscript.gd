@@ -60,3 +60,7 @@ func _on_button_level_3_pressed() -> void:
 
 func _on_button_level_4_pressed() -> void:
 	get_tree().change_scene_to_file("res://scene/Level4.tscn") # Replace with function body.
+
+
+func _on_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://scene/mainScene.tscn") # Replace with function body.

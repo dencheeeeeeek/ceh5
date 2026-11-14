@@ -1,18 +1,18 @@
 {
 	"levels": [
 		{
-			"id": 1,
+			"grid_columns": 7.0,
+			"id": 1.0,
 			"scene_path": "res://scenes/Level1.tscn",
 			"stars_earned": 3,
-			"grid_columns": 7,
-			"total_cells": 49
+			"total_cells": 49.0
 		},
 		{
-			"id": 2,
+			"grid_columns": 7.0,
+			"id": 2.0,
 			"scene_path": "res://scenes/Level2.tscn",
-			"stars_earned": 0,
-			"grid_columns": 7,
-			"total_cells": 49
+			"stars_earned": 0.0,
+			"total_cells": 49.0
 		}
 	]
 }
