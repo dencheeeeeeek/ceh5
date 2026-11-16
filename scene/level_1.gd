@@ -46,9 +46,9 @@ var patrol_y2 = [21, 22, 23, 24, 25, 26, 27, 26, 25, 24, 23, 22]
 
 var custom_font = preload("res://fonts/Onest/static/Onest-Regular.ttf")
 var translate_cmd = {
-	"Vpered": "Вперед", "Up": "Вверх", "Down": "Вниз", 
-	"Left": "Влево", "Right": "Вправо", "Grab": "Взять", "Wait": "Ждать",
-	"Make": "Изготовить"
+	"Vpered": "ВПЕРЕД", "Up": "ВВЕРХ", "Down": "ВНИЗ", 
+	"Left": "ВЛЕВО", "Right": "ВПРАВО", "Grab": "ВЗЯТЬ", "Wait": "ЖДАТЬ",
+	"Make": "ИЗГОТОВИТЬ"
 }
 
 var stanok_has_detail: bool = false
@@ -96,7 +96,16 @@ func _ready():
 	if grid and not grid.resized.is_connected(_on_grid_resized):
 		grid.resized.connect(_on_grid_resized)
 
-	_show_ui_message("Задача: изготовить деталь (красный),\nподойти к станку РЯДОМ и нажать Взять,\nзатем привезти в красную клетку", Color.WHITE, 4.0)
+	var dialog := AcceptDialog.new()
+	dialog.title = "Задача"
+	dialog.dialog_text = "Ваша задача - изготовить деталь, дав перед этим такое задание красному роботу,\n" \
+	+ "подойти к станку - прямоугольник белого цвета - (не заходя на него) и нажать Взять,\n" \
+	+ "затем привезти в красную клетку и нажать Кнопку Взять/Положить. \n" \
+	+ "Для перекключения между программированием роботов используйте кнопки красные и зеленые кнопки 1 и 2. \n" \
+	+ "Старайтесь не столкнутся с роботами-противниками (желтый цвет). Успехов!"
+	dialog.ok_button_text = "ОК"
+	add_child(dialog)
+	dialog.popup_centered()
 
 func _on_grid_resized():
 	if positions.size() > 0:
@@ -181,8 +190,8 @@ func setup_sprites():
 	target_label.text = "ЦЕЛЬ"
 	target_label.add_theme_font_override("font", custom_font)
 	target_label.add_theme_font_size_override("font_size", 14)
-	target_label.add_theme_color_override("font_color", Color.RED)
-	target_label.position = Vector2(-30, -60)
+	target_label.add_theme_color_override("font_color", Color.ALICE_BLUE)
+	target_label.position = Vector2(-30, -10)
 	target_label.custom_minimum_size = Vector2(60, 20)
 	target_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	target_marker.add_child(target_label)
@@ -462,6 +471,6 @@ func _on_button_exit_pressed() -> void:
 	get_tree().change_scene_to_file("res://scene/mainLevel.tscn") # Replace with function body.
 func _update_takts_ui(tick: int):
 	if takts_label:
-		takts_label.text = "Такт: " + str(tick)
+		takts_label.text = "Число тактов: " + str(tick)
 	else:
 		print("ВНИМАНИЕ: Label 'Takts' не найден!")
