@@ -14,6 +14,10 @@ config/name="Ceh5"
 run/main_scene="uid://dqtylltjjfqrh"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 
+[autoload]
+
+SaveManager="*res://SaveManager.gd"
+
 [display]
 
 window/size/viewport_width=1280

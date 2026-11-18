@@ -140,7 +140,6 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_1sfil")
 text = "ИГРАТЬ"
 
 [node name="PanelMain3" type="PanelContainer" parent="."]
-visible = false
 layout_mode = 0
 offset_left = 46.0
 offset_top = 441.0
@@ -226,6 +225,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_1sfil")
 text = "ИГРАТЬ"
 
 [node name="ZvzdContainer1" type="PanelContainer" parent="."]
+clip_contents = true
 layout_mode = 0
 offset_left = 930.0
 offset_top = 179.0
@@ -236,6 +236,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_70d3o")
 [node name="HBoxContainer" type="HBoxContainer" parent="ZvzdContainer1"]
 layout_mode = 2
 theme_override_constants/separation = 5
+alignment = 1
 
 [node name="Zvezda1l" parent="ZvzdContainer1/HBoxContainer" instance=ExtResource("4_biyvu")]
 custom_minimum_size = Vector2(92, 64)
@@ -250,6 +251,7 @@ custom_minimum_size = Vector2(92, 64)
 layout_mode = 2
 
 [node name="ZvzdContainer2" type="PanelContainer" parent="."]
+clip_contents = true
 layout_mode = 0
 offset_left = 930.0
 offset_top = 310.0
@@ -259,6 +261,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_70d3o")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="ZvzdContainer2"]
 layout_mode = 2
+alignment = 1
 
 [node name="Zvezda1l" parent="ZvzdContainer2/HBoxContainer" instance=ExtResource("4_biyvu")]
 custom_minimum_size = Vector2(92, 64)
@@ -273,7 +276,7 @@ custom_minimum_size = Vector2(92, 64)
 layout_mode = 2
 
 [node name="ZvzdContainer3" type="PanelContainer" parent="."]
-visible = false
+clip_contents = true
 layout_mode = 0
 offset_left = 930.0
 offset_top = 441.0
@@ -283,6 +286,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_70d3o")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="ZvzdContainer3"]
 layout_mode = 2
+alignment = 1
 
 [node name="Zvezda1l" parent="ZvzdContainer3/HBoxContainer" instance=ExtResource("4_biyvu")]
 custom_minimum_size = Vector2(92, 64)
@@ -298,6 +302,7 @@ layout_mode = 2
 
 [node name="ZvzdContainer4" type="PanelContainer" parent="."]
 visible = false
+clip_contents = true
 layout_mode = 0
 offset_left = 930.0
 offset_top = 572.0
@@ -307,6 +312,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_70d3o")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="ZvzdContainer4"]
 layout_mode = 2
+alignment = 1
 
 [node name="Zvezda1l" parent="ZvzdContainer4/HBoxContainer" instance=ExtResource("4_biyvu")]
 custom_minimum_size = Vector2(92, 64)

@@ -1,7 +1,7 @@
 [gd_scene load_steps=24 format=3 uid="uid://b0rac4y58v3rt"]
 
 [ext_resource type="FontFile" uid="uid://mnnjavg6e7yd" path="res://fonts/Unbounded/static/Unbounded-Regular.ttf" id="1_7tnty"]
-[ext_resource type="Script" uid="uid://cb065ataweo3w" path="res://scene/level_1.gd" id="1_hjkxd"]
+[ext_resource type="Script" uid="uid://1ur8asdtoasg" path="res://scene/level_2.gd" id="1_vilue"]
 [ext_resource type="PackedScene" uid="uid://cc6i08ua00j37" path="res://scene/zvezda.tscn" id="2_pu4bb"]
 [ext_resource type="Script" uid="uid://p4j242nfcgna" path="res://scene/comand_container.gd" id="3_oj781"]
 [ext_resource type="FontFile" uid="uid://cgxejg4ruuhvb" path="res://fonts/Onest/static/Onest-Bold.ttf" id="3_vjs2m"]
@@ -78,7 +78,7 @@ corner_radius_bottom_left = 15
 [node name="Level2" type="Control"]
 layout_mode = 3
 anchors_preset = 0
-script = ExtResource("1_hjkxd")
+script = ExtResource("1_vilue")
 
 [node name="NameLevel" type="PanelContainer" parent="."]
 layout_mode = 0
@@ -192,7 +192,7 @@ layout_mode = 2
 columns = 7
 
 [node name="PanelContainer" type="PanelContainer" parent="GameField/GridContainer"]
-custom_minimum_size = Vector2(107, 120)
+custom_minimum_size = Vector2(95, 100)
 layout_mode = 2
 
 [node name="PanelContainer2" type="PanelContainer" parent="GameField/GridContainer"]
@@ -220,7 +220,7 @@ custom_minimum_size = Vector2(107, 100)
 layout_mode = 2
 
 [node name="PanelContainer8" type="PanelContainer" parent="GameField/GridContainer"]
-custom_minimum_size = Vector2(107, 120)
+custom_minimum_size = Vector2(107, 30)
 layout_mode = 2
 
 [node name="PanelContainer9" type="PanelContainer" parent="GameField/GridContainer"]
@@ -248,7 +248,7 @@ custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
 [node name="PanelContainer15" type="PanelContainer" parent="GameField/GridContainer"]
-custom_minimum_size = Vector2(107, 120)
+custom_minimum_size = Vector2(107, 30)
 layout_mode = 2
 
 [node name="PanelContainer16" type="PanelContainer" parent="GameField/GridContainer"]
@@ -276,7 +276,7 @@ custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
 [node name="PanelContainer22" type="PanelContainer" parent="GameField/GridContainer"]
-custom_minimum_size = Vector2(107, 120)
+custom_minimum_size = Vector2(107, 30)
 layout_mode = 2
 
 [node name="PanelContainer23" type="PanelContainer" parent="GameField/GridContainer"]
@@ -300,6 +300,34 @@ custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
 [node name="PanelContainer28" type="PanelContainer" parent="GameField/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="PanelContainer29" type="PanelContainer" parent="GameField/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="PanelContainer30" type="PanelContainer" parent="GameField/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="PanelContainer31" type="PanelContainer" parent="GameField/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="PanelContainer32" type="PanelContainer" parent="GameField/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="PanelContainer33" type="PanelContainer" parent="GameField/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="PanelContainer34" type="PanelContainer" parent="GameField/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="PanelContainer35" type="PanelContainer" parent="GameField/GridContainer"]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 

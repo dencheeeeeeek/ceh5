@@ -5,6 +5,7 @@ extends Control
 @onready var button_1: Button = $ButtonGame
 @onready var button_2: Button = $ButtonExit
 
+
 func _input(event: InputEvent):
 	var pos = Vector2.ZERO
 	
