@@ -331,14 +331,13 @@ layout_mode = 2
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="ComandContainer" type="PanelContainer" parent="." node_paths=PackedStringArray("target_panel")]
+[node name="ComandContainer" type="PanelContainer" parent="."]
 layout_mode = 0
 offset_top = 604.0
 offset_right = 1282.0
 offset_bottom = 718.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_hjkxd")
 script = ExtResource("3_oj781")
-target_panel = NodePath("../CommandListPanel")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="ComandContainer"]
 layout_mode = 2
