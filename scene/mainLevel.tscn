@@ -182,7 +182,6 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_1sfil")
 text = "ИГРАТЬ"
 
 [node name="PanelMain4" type="PanelContainer" parent="."]
-visible = false
 layout_mode = 0
 offset_left = 46.0
 offset_top = 572.0
@@ -301,7 +300,6 @@ custom_minimum_size = Vector2(92, 64)
 layout_mode = 2
 
 [node name="ZvzdContainer4" type="PanelContainer" parent="."]
-visible = false
 clip_contents = true
 layout_mode = 0
 offset_left = 930.0
