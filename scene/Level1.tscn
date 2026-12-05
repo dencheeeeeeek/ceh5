@@ -457,11 +457,12 @@ theme_override_font_sizes/normal_font_size = 22
 text = "- Робот-противник"
 
 [node name="PanelKnopki" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(0, 15)
 layout_mode = 0
 offset_left = 823.0
-offset_top = 109.0
+offset_top = 152.0
 offset_right = 1280.0
-offset_bottom = 169.0
+offset_bottom = 232.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_no78e")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="PanelKnopki"]
@@ -526,9 +527,9 @@ text = "2"
 [node name="ExitContainer" type="PanelContainer" parent="."]
 layout_mode = 0
 offset_left = 833.0
-offset_top = 181.0
+offset_top = 109.0
 offset_right = 1273.0
-offset_bottom = 237.0
+offset_bottom = 147.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_cy6px")
 
 [node name="ButtonExit" type="Button" parent="ExitContainer"]

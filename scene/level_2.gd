@@ -9,9 +9,12 @@ var DEBUG := OS.is_debug_build()
 @onready var entities_layer = find_child("EntitiesLayer", true, false)
 @onready var zvezd_container = find_child("ZvezdContainer", true, false)
 @onready var takts_label = find_child("Takts", true, false)
+@onready var btn_start: Button = find_child("ButtonStart", true, false)
 
 var robots_data = {}
 var active_robot_id = 1
+var is_simulating: bool = false
+var fail_timer_active: bool = false
 
 var sprite_red: Sprite2D
 var sprite_green: Sprite2D
@@ -22,14 +25,12 @@ var sprite_yellow4: Sprite2D
 var sprite_stanok: Sprite2D
 
 var target_marker: Sprite2D
-var target_border: Sprite2D
 var stanok_border: Sprite2D
-var target_label: Label
 
 const GRID_SIZE = 35
 const COLS = 7
 const ROWS = 5
-const CELL_W = 95.0
+const CELL_W = 107.0
 const CELL_H = 100.0
 
 const STAR_COLOR = Color("#4D6FC4")
@@ -76,7 +77,6 @@ func _ready():
 		var btn_sbros = panel_knopki.find_child("ButtonSbros", true, false)
 		if btn_sbros: btn_sbros.pressed.connect(_on_reset_pressed)
 	
-	var btn_start = find_child("ButtonStart", true, false) 
 	if btn_start: btn_start.pressed.connect(_on_start_pressed)
 	if entities_layer: entities_layer.z_index = 10
 		
@@ -95,10 +95,8 @@ func _ready():
 	var dialog := AcceptDialog.new()
 	dialog.title = "Задача (Уровень 2)"
 	dialog.dialog_text = "Цех расширяется! Теперь здесь ЧЕТЫРЕ охранника.\n\n" \
-	+ "Механика прежняя: изготовь деталь красным роботом, забери зеленым рядом со станком и доставь в цель.\n\n" \
-	+ "Внимание! Охранники двигаются по сложным пересекающимся маршрутам. Тебе придется добавить команды [ЖДАТЬ],\n\n" \
-	+"чтобы зеленый робот пропустил охранников и не столкнулся с ними.\n\n" \
-	+ "Помни: на клетку станка заезжать нельзя, только подходить рядом."
+	+ "Изготовь деталь красным, забери зеленым рядом со станком и доставь в цель.\n" \
+	+ "Охранники двигаются по сложным маршрутам. Используй [ЖДАТЬ] для подстройки таймингов."
 	dialog.ok_button_text = "В бой"
 	dialog.min_size = Vector2(450, 250)
 	add_child(dialog)
@@ -136,7 +134,8 @@ func _on_reset_pressed():
 
 func update_ui():
 	if list_panel:
-		list_panel.draw_commands(robots_data[active_robot_id]["commands"], translate_cmd, custom_font)
+		var cmds = robots_data[active_robot_id]["commands"]
+		list_panel.draw_commands(cmds, translate_cmd, custom_font)
 
 func _make_solid_texture(size: int, color: Color) -> ImageTexture:
 	var img = Image.create(size, size, false, Image.FORMAT_RGBA8)
@@ -157,7 +156,12 @@ func setup_sprites():
 	var tex_green = load("res://icons/green.png")
 	var tex_yellow = load("res://icons/yellow.png")
 	var tex_stanok = load("res://icons/stanok.png")
+	var tex_target = load("res://icons/cel.png")
+	
 	if tex_stanok == null: tex_stanok = _make_solid_texture(100, Color(0.5, 0.5, 0.5))
+	if tex_target == null:
+		push_warning("Не найдена текстура цели: res://icons/cel.png — использую заглушку")
+		tex_target = _make_solid_texture(107, Color(1, 0, 0, 0.35))
 	
 	sprite_red = Sprite2D.new(); sprite_red.texture = tex_red; entities_layer.add_child(sprite_red)
 	sprite_green = Sprite2D.new(); sprite_green.texture = tex_green; entities_layer.add_child(sprite_green)
@@ -168,18 +172,12 @@ func setup_sprites():
 	sprite_stanok = Sprite2D.new(); sprite_stanok.texture = tex_stanok; entities_layer.add_child(sprite_stanok)
 	
 	stanok_border = Sprite2D.new(); stanok_border.texture = _make_border_texture(100, 3, Color(0.5, 0.5, 1.0, 0.6)); stanok_border.z_index = -1; entities_layer.add_child(stanok_border)
-	target_marker = Sprite2D.new(); target_marker.texture = _make_solid_texture(100, Color(1, 0, 0, 0.35)); target_marker.z_index = -1; entities_layer.add_child(target_marker)
-	target_border = Sprite2D.new(); target_border.texture = _make_border_texture(100, 4, Color(1, 0, 0, 0.9)); target_border.z_index = -1; entities_layer.add_child(target_border)
 	
-	target_label = Label.new()
-	target_label.text = "ЦЕЛЬ"
-	target_label.add_theme_font_override("font", custom_font)
-	target_label.add_theme_font_size_override("font_size", 14)
-	target_label.add_theme_color_override("font_color", Color.ALICE_BLUE)
-	target_label.position = Vector2(-30, -10)
-	target_label.custom_minimum_size = Vector2(60, 20)
-	target_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	target_marker.add_child(target_label)
+	target_marker = Sprite2D.new()
+	target_marker.texture = tex_target
+	target_marker.z_index = -1
+	entities_layer.add_child(target_marker)
+	target_marker.scale = Vector2(CELL_W / tex_target.get_width(), CELL_H / tex_target.get_height())
 	
 	_scale_to_cell(sprite_red, tex_red)
 	_scale_to_cell(sprite_green, tex_green)
@@ -188,17 +186,27 @@ func setup_sprites():
 	_scale_to_cell(sprite_yellow3, tex_yellow)
 	_scale_to_cell(sprite_yellow4, tex_yellow)
 	_scale_to_cell(sprite_stanok, tex_stanok)
+	
 	reset_positions()
 
 func _scale_to_cell(sprite: Sprite2D, tex: Texture2D):
-	if tex: sprite.scale = Vector2(CELL_W / tex.get_width(), CELL_H / tex.get_height())
+	if not tex: return
+	var s = min(CELL_W / tex.get_width(), CELL_H / tex.get_height())
+	sprite.scale = Vector2(s, s)
 
 func reset_positions():
+	if DEBUG: print("RESET: позиции сброшены, кнопка ПУСК разблокирована")
 	positions = start_positions.duplicate()
 	stanok_has_detail = false
 	has_grabbed = false
+	
+	if sprite_green: sprite_green.modulate = Color(1, 1, 1, 1)
+	if sprite_red: sprite_red.modulate = Color(1, 1, 1, 1)
+	
 	_update_sprites_visual()
 	_update_stanok_visual()
+	
+	if btn_start: btn_start.disabled = false
 
 func _update_sprites_visual():
 	move_entity_to_cell(sprite_red, positions["red"])
@@ -210,7 +218,6 @@ func _update_sprites_visual():
 	move_entity_to_cell(sprite_stanok, positions["stanok"])
 	move_entity_to_cell(stanok_border, positions["stanok"])
 	move_entity_to_cell(target_marker, start_positions["target"])
-	move_entity_to_cell(target_border, start_positions["target"])
 
 func move_entity_to_cell(entity: Node2D, cell_index: int):
 	if not grid or not entity or cell_index < 0 or cell_index >= GRID_SIZE: return
@@ -229,6 +236,10 @@ func _is_adjacent_to_stanok(cell: int) -> bool:
 	return (abs((cell / COLS) - (stanok / COLS)) + abs((cell % COLS) - (stanok % COLS))) == 1
 
 func _on_start_pressed():
+	if is_simulating or fail_timer_active: return
+	is_simulating = true
+	if btn_start: btn_start.disabled = true
+	
 	reset_positions()
 	var green_cmds = robots_data[1]["commands"]
 	var red_cmds = robots_data[2]["commands"]
@@ -284,6 +295,7 @@ func _on_start_pressed():
 		
 		var crash_reason = check_collisions(next_positions)
 		if crash_reason != "":
+			is_simulating = false
 			trigger_crash(crash_reason)
 			return
 			
@@ -291,12 +303,29 @@ func _on_start_pressed():
 		_update_sprites_visual()
 		
 		if has_grabbed and positions["green"] == start_positions["target"]:
+			is_simulating = false
 			_trigger_win_logic(total_tick + 1)
 			return
 			
 		await get_tree().create_timer(1.0).timeout
 		total_tick += 1
-	if DEBUG: print("--- Конец симуляции ---")
+	
+	is_simulating = false
+	_trigger_fail()
+
+func _trigger_fail():
+	if DEBUG: print("=== УРОВЕНЬ НЕ ПРОЙДЕН (команды закончились) ===")
+	if DEBUG: print("FAIL: возврат через 5 секунд...")
+	fail_timer_active = true
+	
+	if sprite_green: sprite_green.modulate = Color(1, 0.5, 0.5, 1.0)
+	if sprite_red: sprite_red.modulate = Color(1, 0.5, 0.5, 1.0)
+	
+	_show_ui_message("УРОВЕНЬ НЕ ПРОЙДЕН\nВозврат через 5 секунд...", Color.ORANGE, 5.0)
+	await get_tree().create_timer(5.0).timeout
+	fail_timer_active = false
+	reset_positions()
+	_update_takts_ui(0)
 
 func check_collisions(new_pos: Dictionary) -> String:
 	if new_pos["green"] != positions["green"]:
@@ -370,3 +399,4 @@ func _on_button_exit_pressed() -> void:
 
 func _update_takts_ui(tick: int):
 	if takts_label: takts_label.text = "Число тактов: " + str(tick)
+	else: if DEBUG: print("Label 'Takts' не найден!")
