@@ -1,7 +1,7 @@
 extends Control
 
 # ==============================================================================
-# УРОВЕНЬ 4 — «ЛАБИРИНТ» (7x5) + АНИМАЦИИ + ЧИТЫ
+# УРОВЕНЬ 4 — «ЛАБИРИНТ» (7x5) + АНИМАЦИИ + ЧИТЫ + АВТОРАЗВОД ПАТРУЛЕЙ
 # ==============================================================================
 
 @onready var palette = find_child("ComandContainer", true, false)
@@ -117,6 +117,7 @@ func _ready():
 
 	switch_robot(1)
 	setup_sprites()
+	_auto_resolve_patrol_collisions()
 	_load_stars_from_json()
 
 	await get_tree().process_frame
@@ -138,6 +139,71 @@ func _ready():
 	add_child(dialog)
 	dialog.get_label().autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	dialog.popup_centered()
+
+# ==============================================================================
+# АВТОМАТИЧЕСКОЕ РАЗРЕШЕНИЕ КОНФЛИКТОВ ПАТРУЛЕЙ
+# ==============================================================================
+func _auto_resolve_patrol_collisions(max_ticks: int = 120) -> void:
+	var patrols := [patrol_y1, patrol_y2, patrol_y3, patrol_y4, patrol_y5]
+	var keys := ["yellow1", "yellow2", "yellow3", "yellow4", "yellow5"]
+
+	for tick in range(max_ticks):
+		var used_cells := {}
+		var prev_cells := {}
+
+		for idx in range(keys.size()):
+			var arr: Array = patrols[idx]
+			if arr.is_empty():
+				continue
+			if tick == 0:
+				prev_cells[keys[idx]] = start_positions.get(keys[idx], arr[0])
+			else:
+				prev_cells[keys[idx]] = arr[(tick - 1) % arr.size()]
+
+		for idx in range(keys.size()):
+			var arr: Array = patrols[idx]
+			if arr.is_empty():
+				continue
+			var pos_idx := tick % arr.size()
+			var desired_cell: int = arr[pos_idx]
+
+			var conflict := desired_cell in used_cells.values()
+			if not conflict:
+				for other_key in used_cells:
+					var other_curr: int = used_cells[other_key]
+					var other_prev: int = prev_cells.get(other_key, -1)
+					var my_prev: int = prev_cells.get(keys[idx], -1)
+					if other_curr == my_prev and desired_cell == other_prev:
+						conflict = true
+						break
+
+			if conflict:
+				var fallback := _find_free_patrol_cell(desired_cell, prev_cells.get(keys[idx], desired_cell), used_cells.values())
+				arr[pos_idx] = fallback
+				used_cells[keys[idx]] = fallback
+			else:
+				used_cells[keys[idx]] = desired_cell
+
+func _find_free_patrol_cell(preferred: int, fallback_stay: int, occupied: Array) -> int:
+	if fallback_stay >= 0 and fallback_stay < GRID_SIZE and not (fallback_stay in walls) and not (fallback_stay in occupied):
+		return fallback_stay
+
+	var r := preferred / COLS
+	var c := preferred % COLS
+	var dirs := [Vector2i(0, -1), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(1, 0)]
+	for d in dirs:
+		var nr: int = r + d.y
+		var nc: int = c + d.x
+		if nr >= 0 and nr < ROWS and nc >= 0 and nc < COLS:
+			var candidate := nr * COLS + nc
+			if not (candidate in walls) and not (candidate in occupied):
+				return candidate
+
+	for i in range(GRID_SIZE):
+		if not (i in walls) and not (i in occupied):
+			return i
+
+	return preferred
 
 # ==============================================================================
 # ГОРЯЧИЕ КЛАВИШИ ЧИТОВ
@@ -174,7 +240,6 @@ func cheat_instant_win():
 # АНИМАЦИИ (ОКРУЖЕНИЕ, ПЕРЕМЕЩЕНИЕ, ДЕЙСТВИЯ, АВАРИЯ, ПОБЕДА)
 # ==============================================================================
 func _start_ambient_animations():
-	# Пульсация цели и рамки станка
 	if target_marker:
 		var t_target = create_tween().set_loops()
 		var base_scale = target_marker.scale
@@ -206,7 +271,6 @@ func _animate_move_to_cell(entity: Node2D, cell_index: int, duration: float):
 	var tween = create_tween()
 	tween.set_parallel(true)
 	tween.tween_property(entity, "global_position", target_pos, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	# Лёгкий "шаг" по масштабу
 	var orig_scale = entity.scale
 	tween.tween_property(entity, "scale", orig_scale * 1.07, duration * 0.5).set_trans(Tween.TRANS_SINE)
 	tween.chain().tween_property(entity, "scale", orig_scale, duration * 0.5).set_trans(Tween.TRANS_SINE)
