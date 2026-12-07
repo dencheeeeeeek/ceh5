@@ -1,9 +1,0 @@
-{
-	"levels": [
-		{ "id": 1, "scene_path": "res://scene/Level1.tscn", "stars_earned": 0, "grid_columns": 7, "total_cells": 28 },
-		{ "id": 2, "scene_path": "res://scene/Level2.tscn", "stars_earned": 0, "grid_columns": 7, "total_cells": 35 },
-		{ "id": 3, "scene_path": "res://scene/Level3.tscn", "stars_earned": 0, "grid_columns": 7, "total_cells": 35 },
-		{ "id": 4, "scene_path": "res://scene/Level4.tscn", "stars_earned": 0, "grid_columns": 7, "total_cells": 35 },
-		{ "id": 5, "scene_path": "res://scene/Level5.tscn", "stars_earned": 0, "grid_columns": 7, "total_cells": 35 }
-	]
-}
